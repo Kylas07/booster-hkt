@@ -98,11 +98,6 @@
     { "id": "ran-u", "name": "Ran Xinyue", "rarity": "peu-commune", "description": "caprices de l'ange", "image": "https://i.postimg.cc/RVFLFL42/ran-peu-commune.png" },
     { "id": "ran-r", "name": "Ran Xinyue", "rarity": "rare", "description": "don de soi", "image": "https://i.postimg.cc/KvzDzDmX/ran-rare.png" },
     { "id": "ran-l", "name": "Ran Xinyue", "rarity": "legendaire", "description": "reflets", "image": "https://i.postimg.cc/ZKRxRxJz/ran-legendaire.png" },
-    // Ran Xinyue
-    { "id": "ran-c", "name": "Ran Xinyue", "rarity": "commune", "description": "Vesperis", "image": "https://i.postimg.cc/Wb3w3wTH/ran-commune.png" },
-    { "id": "ran-u", "name": "Ran Xinyue", "rarity": "peu-commune", "description": "caprices de l'ange", "image": "https://i.postimg.cc/RVFLFL42/ran-peu-commune.png" },
-    { "id": "ran-r", "name": "Ran Xinyue", "rarity": "rare", "description": "don de soi", "image": "https://i.postimg.cc/KvzDzDmX/ran-rare.png" },
-    { "id": "ran-l", "name": "Ran Xinyue", "rarity": "legendaire", "description": "reflets", "image": "https://i.postimg.cc/ZKRxRxJz/ran-legendaire.png" },
     // Ephraim Byrd
     { "id": "ephraim-c", "name": "Ephraim Byrd", "rarity": "commune", "description": "Homines", "image": "https://i.postimg.cc/sxknmRSq/ephraim-commune.png" },
     { "id": "ephraim-u", "name": "Ephraim Byrd", "rarity": "peu-commune", "description": "tourne ton regard vers le ciel", "image": "https://i.postimg.cc/vTJPhdfR/ephraim-peu-commune.png" },

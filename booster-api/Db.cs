@@ -4,7 +4,7 @@ using Npgsql;
 
 namespace BoosterApi;
 
-public sealed record Player(int Id, string CharacterId, string Slug, string Name, bool Approved, int BonusTickets, DateOnly? LastFreeDay);
+public sealed record Player(int Id, string CharacterId, string Slug, string Name, bool Approved, int BonusTickets, DateOnly? LastFreeDay, int Dust);
 
 public static class Db
 {
@@ -21,6 +21,7 @@ public static class Db
             created_at    timestamptz NOT NULL DEFAULT now()
         );
         CREATE INDEX IF NOT EXISTS players_slug_idx ON players (lower(slug));
+        ALTER TABLE players ADD COLUMN IF NOT EXISTS dust integer NOT NULL DEFAULT 0;
 
         CREATE TABLE IF NOT EXISTS owned_cards (
             player_id  integer NOT NULL REFERENCES players(id) ON DELETE CASCADE,
@@ -105,11 +106,11 @@ public static class Db
         return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(normalized)));
     }
 
-    private const string PlayerColumns = "id, character_id, slug, name, approved, bonus_tickets, last_free_day";
+    private const string PlayerColumns = "id, character_id, slug, name, approved, bonus_tickets, last_free_day, dust";
 
     private static Player ReadPlayer(NpgsqlDataReader r) => new(
         r.GetInt32(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetBoolean(4), r.GetInt32(5),
-        r.IsDBNull(6) ? null : r.GetFieldValue<DateOnly>(6));
+        r.IsDBNull(6) ? null : r.GetFieldValue<DateOnly>(6), r.GetInt32(7));
 
     public static async Task<Player?> PlayerByCodeAsync(NpgsqlDataSource ds, string? code)
     {

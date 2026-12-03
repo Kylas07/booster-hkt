@@ -4,7 +4,8 @@ using System.Text.Json;
 namespace BoosterApi;
 
 /// <summary>Group (optionnel) : toutes les cartes de cette rareté sont rangées ensemble dans la collection (ex. "Chase cards").</summary>
-public sealed record Rarity(string Id, string Label, int Weight, string? Color = null, string Finish = "normal", string? Group = null);
+/// <summary>Dust : poussière rendue par chaque doublon recyclé de cette rareté.</summary>
+public sealed record Rarity(string Id, string Label, int Weight, string? Color = null, string Finish = "normal", string? Group = null, int Dust = 0);
 
 /// <summary>Finish (optionnel) : remplace la finition de la rareté pour cette carte (ex. une commune en foil).</summary>
 public sealed record Card(string Id, string Name, string Rarity, string? Image = null, string? Description = null, int Weight = 1, string? Finish = null, string? Group = null);
@@ -13,6 +14,7 @@ public sealed class CatalogFile
 {
     public int PackSize { get; set; } = 5;
     public string? GuaranteedMinRarity { get; set; }
+    public int DustPerBooster { get; set; }
     public List<Rarity> Rarities { get; set; } = new();
     public List<Card> Cards { get; set; } = new();
 }
@@ -21,6 +23,7 @@ public sealed class CatalogFile
 public sealed class Catalog
 {
     public int PackSize { get; }
+    public int DustPerBooster { get; }
     public IReadOnlyList<Rarity> Rarities { get; }
     public IReadOnlyList<Card> Cards { get; }
 
@@ -75,6 +78,10 @@ public sealed class Catalog
             throw new InvalidDataException($"guaranteedMinRarity inconnue '{f.GuaranteedMinRarity}'.");
 
         PackSize = f.PackSize;
+        if (f.DustPerBooster < 0) throw new InvalidDataException("dustPerBooster ne peut pas être négatif.");
+        DustPerBooster = f.DustPerBooster;
+        foreach (var r in f.Rarities)
+            if (r.Dust < 0) throw new InvalidDataException($"Rareté '{r.Id}' : dust ne peut pas être négatif.");
         Rarities = f.Rarities;
         Cards = f.Cards;
     }
@@ -93,6 +100,13 @@ public sealed class Catalog
     }
 
     public int RankOf(string rarityId) => _rank[rarityId];
+
+    /// <summary>Poussière rendue par un doublon de cette carte (0 si la carte n'existe plus).</summary>
+    public int DustOf(string cardId)
+    {
+        var card = Cards.FirstOrDefault(c => c.Id == cardId);
+        return card is null ? 0 : Rarities.First(r => r.Id == card.Rarity).Dust;
+    }
 
     /// <summary>Tire un booster. La dernière carte respecte la rareté minimale garantie.
     /// Les cartes sont rendues de la moins rare à la plus rare (suspense !).</summary>
@@ -127,10 +141,11 @@ public sealed class Catalog
     {
         openMode,
         packSize = PackSize,
+        dustPerBooster = DustPerBooster,
         guaranteedMinRarity = Rarities[_guaranteedRank].Id,
         rarities = Rarities.Select(r => new
         {
-            r.Id, r.Label, r.Color, r.Finish, r.Group,
+            r.Id, r.Label, r.Color, r.Finish, r.Group, r.Dust,
             percent = _byRarity[r.Id].Count == 0 ? 0 : Math.Round(100.0 * r.Weight / _drawable.Sum(x => x.Weight), 2),
         }),
         cards = Cards.Select(c => new { c.Id, c.Name, c.Rarity, c.Image, c.Description, c.Finish, c.Group }),

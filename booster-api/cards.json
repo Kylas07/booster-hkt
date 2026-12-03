@@ -11,11 +11,11 @@
   // "group" (optionnel) : range toutes les cartes de la rareté sur une même ligne de la collection, sous ce titre.
   // Sans "group", les cartes sont rangées par nom (un personnage = une ligne). Une carte peut aussi avoir son propre "group".
   "rarities": [
-    { "id": "commune",     "label": "Commune",     "weight": 695, "color": "#8a9099", "finish": "normal" },
-    { "id": "peu-commune", "label": "Peu commune", "weight": 220, "color": "#9ca3af", "finish": "argent" },
-    { "id": "rare",        "label": "Rare",        "weight": 70,  "color": "#d4a017", "finish": "or" },
-    { "id": "legendaire",  "label": "Légendaire",  "weight": 10,  "color": "#a855f7", "finish": "foil" },
-    { "id": "chase",       "label": "Chase",       "weight": 5,   "color": "#c0263f", "finish": "chase", "group": "Chase cards" }
+    { "id": "commune",     "label": "Commune",     "weight": 657, "color": "#8a9099", "finish": "normal", "dust": 1 },
+    { "id": "peu-commune", "label": "Peu commune", "weight": 220, "color": "#9ca3af", "finish": "argent", "dust": 4 },
+    { "id": "rare",        "label": "Rare",        "weight": 90,  "color": "#d4a017", "finish": "or",     "dust": 12 },
+    { "id": "legendaire",  "label": "Légendaire",  "weight": 30,  "color": "#a855f7", "finish": "foil",   "dust": 50 },
+    { "id": "chase",       "label": "Chase",       "weight": 3,   "color": "#c0263f", "finish": "chase",  "dust": 120, "group": "Chase cards" }
   ],
 
   "cards": [

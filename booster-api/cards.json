@@ -5,6 +5,8 @@
   // La dernière carte de chaque booster est au moins de cette rareté
   "guaranteedMinRarity": "peu-commune",
 
+  "dustPerBooster": 40,
+
   // Du plus commun au plus rare. "weight" = poids relatif ; ici le total fait 1000, donc 5 = 0,5 % par carte tirée.
   // "finish" = effet de la carte : "normal", "argent", "or", "foil" (holographique) ou "chase" (cadre animé bordeaux et or)
   // Une rareté sans aucune carte ne sort jamais (pratique pour préparer une catégorie avant d'avoir ses cartes).

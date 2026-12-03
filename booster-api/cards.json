@@ -97,6 +97,41 @@
     { "id": "ran-c", "name": "Ran Xinyue", "rarity": "commune", "description": "Vesperis", "image": "https://i.postimg.cc/Wb3w3wTH/ran-commune.png" },
     { "id": "ran-u", "name": "Ran Xinyue", "rarity": "peu-commune", "description": "caprices de l'ange", "image": "https://i.postimg.cc/RVFLFL42/ran-peu-commune.png" },
     { "id": "ran-r", "name": "Ran Xinyue", "rarity": "rare", "description": "don de soi", "image": "https://i.postimg.cc/KvzDzDmX/ran-rare.png" },
-    { "id": "ran-l", "name": "Ran Xinyue", "rarity": "legendaire", "description": "reflets", "image": "https://i.postimg.cc/ZKRxRxJz/ran-legendaire.png" }
+    { "id": "ran-l", "name": "Ran Xinyue", "rarity": "legendaire", "description": "reflets", "image": "https://i.postimg.cc/ZKRxRxJz/ran-legendaire.png" },
+    // Ran Xinyue
+    { "id": "ran-c", "name": "Ran Xinyue", "rarity": "commune", "description": "Vesperis", "image": "https://i.postimg.cc/Wb3w3wTH/ran-commune.png" },
+    { "id": "ran-u", "name": "Ran Xinyue", "rarity": "peu-commune", "description": "caprices de l'ange", "image": "https://i.postimg.cc/RVFLFL42/ran-peu-commune.png" },
+    { "id": "ran-r", "name": "Ran Xinyue", "rarity": "rare", "description": "don de soi", "image": "https://i.postimg.cc/KvzDzDmX/ran-rare.png" },
+    { "id": "ran-l", "name": "Ran Xinyue", "rarity": "legendaire", "description": "reflets", "image": "https://i.postimg.cc/ZKRxRxJz/ran-legendaire.png" },
+    // Ephraim Byrd
+    { "id": "ephraim-c", "name": "Ephraim Byrd", "rarity": "commune", "description": "Homines", "image": "https://i.postimg.cc/sxknmRSq/ephraim-commune.png" },
+    { "id": "ephraim-u", "name": "Ephraim Byrd", "rarity": "peu-commune", "description": "tourne ton regard vers le ciel", "image": "https://i.postimg.cc/vTJPhdfR/ephraim-peu-commune.png" },
+    { "id": "ephraim-r", "name": "Ephraim Byrd", "rarity": "rare", "description": "Tite 1:15", "image": "https://i.postimg.cc/gjCMsPRC/ephraim-rare.png" },
+    { "id": "ephraim-l", "name": "Ephraim Byrd", "rarity": "legendaire", "description": "du haut, tiré vers le bas", "image": "https://i.postimg.cc/8c2y4VMQ/ephraim-legendaire.png" },
+    // Lulla Byrd
+    { "id": "lulla-c", "name": "Lulla Byrd", "rarity": "commune", "description": "Homines", "image": "https://i.postimg.cc/jdRvsvcC/lulla-commune.png" },
+    { "id": "lulla-u", "name": "Lulla Byrd", "rarity": "peu-commune", "description": "et le ciel te regardera en retour", "image": "https://i.postimg.cc/ZKJjTjHP/lulla-peu-commune.png" },
+    { "id": "lulla-r", "name": "Lulla Byrd", "rarity": "rare", "description": "marquise des anges", "image": "https://i.postimg.cc/kX7wnwsx/lulla-rare.png" },
+    { "id": "lulla-l", "name": "Lulla Byrd", "rarity": "legendaire", "description": "la ballade de l'oiseau chanteur", "image": "https://i.postimg.cc/zXqpJp7h/lulla-legendaire.png" },
+    // Lune Castellane
+    { "id": "lune-c", "name": "Lune Castellane", "rarity": "commune", "description": "Vesperis", "image": "https://i.postimg.cc/MpNyjY0S/lune-commune.png" },
+    { "id": "lune-u", "name": "Lune Castellane", "rarity": "peu-commune", "description": "la belle du bal", "image": "https://i.postimg.cc/sgqpZJPz/lune-peu-commune.png" },
+    { "id": "lune-r", "name": "Lune Castellane", "rarity": "rare", "description": "reine des drames", "image": "https://i.postimg.cc/VNtX9bgV/lune-rare.png" },
+    { "id": "lune-l", "name": "Lune Castellane", "rarity": "legendaire", "description": "le lac des cygnes", "image": "https://i.postimg.cc/W1CMJ7mj/lune-legendaire.png" },
+    // Madeleine Rosenberg
+    { "id": "madeleine-c", "name": "Madeleine Rosenberg", "rarity": "commune", "description": "Homines", "image": "https://i.postimg.cc/gjtwbY4C/madeleine-commune.png" },
+    { "id": "madeleine-u", "name": "Madeleine Rosenberg", "rarity": "peu-commune", "description": "joueuse", "image": "https://i.postimg.cc/WzYDc2XP/madeleine-peu-commune.png" },
+    { "id": "madeleine-r", "name": "Madeleine Rosenberg", "rarity": "rare", "description": "la flèche jamais ne touche cupidon", "image": "https://i.postimg.cc/tJv1GX2G/madeleine-rare.png" },
+    { "id": "madeleine-l", "name": "Madeleine Rosenberg", "rarity": "legendaire", "description": "chant de roses", "image": "https://i.postimg.cc/tJv1GX2j/madeleine-legendaire.png" },
+    // Therysia
+    { "id": "therysia-c", "name": "Therysia", "rarity": "commune", "description": "Vesperis", "image": "https://i.postimg.cc/mr3JXhgs/teri-commune.png" },
+    { "id": "therysia-u", "name": "Therysia", "rarity": "peu-commune", "description": "celle qui ne prend pas part", "image": "https://i.postimg.cc/k5Nz1DgD/teri-peu-commune.png" },
+    { "id": "therysia-r", "name": "Therysia", "rarity": "rare", "description": "la nuit plus tard amène l'oubli", "image": "https://i.postimg.cc/zfw6t3GB/teri-rare.png" },
+    { "id": "therysia-l", "name": "Therysia", "rarity": "legendaire", "description": "jusqu'aux os", "image": "https://i.postimg.cc/GpPV79mt/teri-legendaire.png" },
+    // William Fitzgerald
+    { "id": "william-c", "name": "William Fitzgerald", "rarity": "commune", "description": "Regeneratio", "image": "https://i.postimg.cc/SKQJR25G/william-commune.png" },
+    { "id": "william-u", "name": "William Fitzgerald", "rarity": "peu-commune", "description": "beach day episode", "image": "https://i.postimg.cc/3wrdN46L/william-peu-commune.png" },
+    { "id": "william-r", "name": "William Fitzgerald", "rarity": "rare", "description": "l'envers du décor", "image": "https://i.postimg.cc/YS2h0GVd/william-rare.png" },
+    { "id": "william-l", "name": "William Fitzgerald", "rarity": "legendaire", "description": "abhorré du jour", "image": "https://i.postimg.cc/hG4fvzwp/william-legendaire.png" }
   ]
 }

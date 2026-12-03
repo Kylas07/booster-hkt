@@ -51,6 +51,7 @@ static object StatusOf(Player p)
         approved = p.Approved,
         freeAvailable = p.Approved && (p.LastFreeDay is null || p.LastFreeDay < today),
         bonusTickets = p.BonusTickets,
+        dust = p.Dust,
         nextFreeAt = Clock.NextResetUtc(),
     };
 }
@@ -195,6 +196,52 @@ app.MapPost("/open", async (HttpContext ctx, NpgsqlDataSource ds, Catalog cat) =
     }).ToList();
 
     return Results.Ok(new { cards, used, status = StatusOf(updated) });
+});
+
+// ---- Poussière : recycler les doublons, puis l'échanger contre un booster ----
+
+// Garde 1 exemplaire de chaque carte ; chaque exemplaire en trop rapporte la poussière de sa rareté.
+app.MapPost("/recycle", async (HttpContext ctx, NpgsqlDataSource ds, Catalog cat) =>
+{
+    var player = await ResolvePlayerAsync(ctx, ds);
+    if (player is null) return Error(401, openMode ? "Personnage invalide." : "Code inconnu.");
+    if (!player.Approved) return Error(403, "Ton inscription attend la validation du staff.");
+
+    await using var conn = await ds.OpenConnectionAsync();
+    await using var tx = await conn.BeginTransactionAsync();
+    var gained = 0; var copies = 0; var ids = new List<string>();
+    await using (var cmd = Db.Cmd(conn, tx, "SELECT card_id, qty FROM owned_cards WHERE player_id = $1 AND qty > 1 FOR UPDATE", player.Id))
+    await using (var r = await cmd.ExecuteReaderAsync())
+        while (await r.ReadAsync())
+        {
+            var value = cat.DustOf(r.GetString(0));
+            if (value <= 0) continue; // carte retirée du catalogue ou rareté sans valeur : on n'y touche pas
+            ids.Add(r.GetString(0));
+            copies += r.GetInt32(1) - 1;
+            gained += (r.GetInt32(1) - 1) * value;
+        }
+    if (ids.Count == 0) { await tx.RollbackAsync(); return Error(409, "Aucun doublon à recycler."); }
+
+    await Db.ExecAsync(conn, tx, "UPDATE owned_cards SET qty = 1 WHERE player_id = $1 AND card_id = ANY($2)", player.Id, ids.ToArray());
+    await Db.ExecAsync(conn, tx, "UPDATE players SET dust = dust + $2 WHERE id = $1", player.Id, gained);
+    var updated = await Db.PlayerByIdAsync(conn, tx, player.Id) ?? player;
+    await tx.CommitAsync();
+    return Results.Ok(new { gained, copies, status = StatusOf(updated), owned = await Db.OwnedAsync(conn, player.Id) });
+});
+
+app.MapPost("/dust/booster", async (HttpContext ctx, NpgsqlDataSource ds, Catalog cat) =>
+{
+    if (cat.DustPerBooster <= 0) return Error(404, "L'échange de poussière n'est pas activé.");
+    var player = await ResolvePlayerAsync(ctx, ds);
+    if (player is null) return Error(401, openMode ? "Personnage invalide." : "Code inconnu.");
+
+    await using var conn = await ds.OpenConnectionAsync();
+    if (await Db.ExecAsync(conn, null,
+            "UPDATE players SET dust = dust - $2, bonus_tickets = bonus_tickets + 1 WHERE id = $1 AND approved AND dust >= $2",
+            player.Id, cat.DustPerBooster) == 0)
+        return Error(409, "Pas assez de poussière.");
+    var updated = await Db.PlayerByIdAsync(conn, null, player.Id) ?? player;
+    return Results.Ok(new { status = StatusOf(updated) });
 });
 
 // =====================================================================
